@@ -1,11 +1,57 @@
+@font-face {
+  font-family: "Notebook Semi-Cursive";
+  src: url("./fonts/notebook-semi-cursive.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Notebook Cursive";
+  src: url("./fonts/notebook-cursive.woff2") format("woff2");
+  font-display: swap;
+}
+
 html {
-  font-family: system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.5;
+  font-family: "Notebook Semi-Cursive", system-ui, sans-serif;
+  font-kerning: normal;
+  line-height: 1.55;
 }
 
 body {
   margin: 0;
+  font-size: 1.5rem;
+}
+
+h1,
+h2 {
+  font-family: "Notebook Cursive", system-ui, sans-serif;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 1.5em;
+}
+
+h2 {
+  font-size: 1.3em;
+}
+
+a {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+[lang="ru"] {
+  font-family: system-ui, sans-serif;
+  font-size: 1.125rem;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  max-width: 100%;
 }
 
 img,

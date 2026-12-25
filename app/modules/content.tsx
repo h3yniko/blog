@@ -3,6 +3,7 @@ import { Children, isValidElement, type ReactNode } from "react";
 export type ContentLink = {
   type: "post" | "project";
   title: ReactNode;
+  lang?: string;
   href: string;
   date: string;
 };
@@ -107,18 +108,21 @@ export const links: ContentLink[] = (
     },
     {
       type: "post",
+      lang: "ru",
       title: "Как снизить время в телефоне с ~4-6 часов до ~1 часа в день",
       href: "https://x.com/kozlovzxc/status/1914637536737042433",
       date: "2025-04-22",
     },
     {
       type: "post",
+      lang: "ru",
       title: "Блокираторы для дверей для спокойного сна в эирбнб",
       href: "https://x.com/kozlovzxc/status/1792294587706257882",
       date: "2024-05-19",
     },
     {
       type: "post",
+      lang: "ru",
       title: "Наконец получил Global Talent визу в Англию 🎉",
       href: "https://x.com/kozlovzxc/status/1770532117509779823",
       date: "2024-03-20",
@@ -131,6 +135,7 @@ export const links: ContentLink[] = (
     },
     {
       type: "post",
+      lang: "ru",
       title: "Живу без уведомлений уже 4 года",
       href: "https://x.com/kozlovzxc/status/1665334673214521344",
       date: "2023-06-04",
@@ -143,24 +148,28 @@ export const links: ContentLink[] = (
     },
     {
       type: "post",
+      lang: "ru",
       title: "Как работает HTTPS и центры сертификации с примерами и картинками",
       href: "https://x.com/kozlovzxc/status/1570702425660723207",
       date: "2022-09-16",
     },
     {
       type: "post",
+      lang: "ru",
       title: "Как вкатиться в безопасность веба - гайд для разработчиков",
       href: "https://x.com/kozlovzxc/status/1519923445789777920",
       date: "2022-04-29",
     },
     {
       type: "post",
+      lang: "ru",
       title: "Разбираемся как улучшить CV 📇",
       href: "https://x.com/kozlovzxc/status/1503016499849613312",
       date: "2022-03-13",
     },
     {
       type: "post",
+      lang: "ru",
       title: "Тред с ресурсами для поиска удаленной работы для разработчиков",
       href: "https://x.com/kozlovzxc/status/1501932904246513679",
       date: "2022-03-10",

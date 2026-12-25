@@ -53,7 +53,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           </Link>
         </p>
       )}
-      {isHome && <p>Hey, I'm Nik Kozlov, nice to meet you!</p>}
+      {isHome && <h1>Hey, I'm Nik Kozlov, nice to meet you!</h1>}
       <section>
         {!isHome && <h2>{category === "projects" ? "Projects" : "Posts"}</h2>}
         <EntryList entries={entries} />
@@ -111,6 +111,7 @@ function EntryList({ entries }: { entries: Omit<ContentLink, "title">[] }) {
           <div {...stylex.props(pageStyles.postRow)}>
             <Link
               to={link.href}
+              lang={link.lang}
               target={/^https?:\/\//.test(link.href) ? "_blank" : undefined}
               reloadDocument
             >
@@ -137,9 +138,12 @@ const pageStyles = stylex.create({
   entry: { marginBottom: 16 },
   postRow: {
     display: "flex",
+    flexDirection: { default: "row", "@media (max-width: 38rem)": "column" },
     justifyContent: "space-between",
     alignItems: "baseline",
-    gap: 16,
+    columnGap: 16,
+    overflowWrap: "anywhere",
+    textWrap: "pretty",
   },
   date: { flexShrink: 0, whiteSpace: "nowrap" },
   pagination: {

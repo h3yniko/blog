@@ -74,7 +74,9 @@ Static routes are automatically included in the prerender build. Put their image
 
 ## Styling
 
-Styles use [StyleX](https://stylexjs.com/) and its official Vite plugin for a centered column and light spacing. The page uses a system sans-serif font at 18px, with native headings, lists, and links. Minimal global styles live in `app/app.css`.
+Styles use [StyleX](https://stylexjs.com/) and its official Vite plugin for a centered column and light spacing. The blog uses Notebook Semi-Cursive for body text and Notebook Cursive for headings. Vite bundles both WOFF2 files from `app/fonts/`. Global typography lives in `app/app.css`.
+
+Keep kerning and contextual alternates enabled for the handwritten spacing and joins. Set `lang: "ru"` on Russian entries so the full title uses the system font, including Latin words and numbers.
 
 Use `stylex.props` to apply styles to native elements.
 

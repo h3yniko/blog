@@ -11,6 +11,7 @@ import {
   ScrollRestoration,
 } from "react-router";
 
+import notebookFont from "./fonts/notebook-semi-cursive.woff2?url";
 import { pages } from "./routes";
 
 import type { Route } from "./+types/root";
@@ -24,6 +25,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link
+          rel="preload"
+          href={notebookFont}
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <meta property="og:site_name" content="Nick K blog" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={import.meta.env.VITE_HOST_URL} />
