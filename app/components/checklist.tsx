@@ -7,7 +7,7 @@ export function Checklist({ children }: { children: ReactNode }) {
 
 export function Check({ children }: { children: ReactNode }) {
   return (
-    <li {...stylex.props(styles.item)}>
+    <li>
       <label {...stylex.props(styles.label)}>
         <input type="checkbox" defaultChecked={false} autoComplete="off" />
         <span>{children}</span>
@@ -18,6 +18,5 @@ export function Check({ children }: { children: ReactNode }) {
 
 const styles = stylex.create({
   list: { listStyle: "none", paddingLeft: 0 },
-  item: { marginBottom: 8 },
-  label: { display: "flex", alignItems: "baseline", gap: 8, cursor: "pointer" },
+  label: { display: "flex", alignItems: "baseline", columnGap: "0.625rem", cursor: "pointer" },
 });

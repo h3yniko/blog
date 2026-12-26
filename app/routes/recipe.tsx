@@ -1,7 +1,6 @@
-import * as stylex from "@stylexjs/stylex";
 import { Link } from "react-router";
 import type { Route } from "./+types/recipe";
-import { layoutStyles } from "app/components/layout";
+import { Checklist, Check } from "app/components/checklist";
 import { recipes } from "app/modules/recipes";
 
 export function loader({ params }: Route.LoaderArgs) {
@@ -18,29 +17,18 @@ export function meta({ data }: Route.MetaArgs) {
 
 export default function Recipe({ loaderData: recipe }: Route.ComponentProps) {
   return (
-    <main {...stylex.props(layoutStyles.layout)}>
+    <main>
       <p>
         <Link to="/recipes" reloadDocument>
           Recipes
         </Link>
       </p>
       <h1>{recipe.name}</h1>
-      <ul {...stylex.props(styles.list)}>
+      <Checklist>
         {recipe.instructions.map((item) => (
-          <li key={item} {...stylex.props(styles.item)}>
-            <label {...stylex.props(styles.label)}>
-              <input type="checkbox" defaultChecked={false} autoComplete="off" />
-              <span>{item}</span>
-            </label>
-          </li>
+          <Check key={item}>{item}</Check>
         ))}
-      </ul>
+      </Checklist>
     </main>
   );
 }
-
-const styles = stylex.create({
-  list: { listStyle: "none", paddingLeft: 0 },
-  item: { marginBottom: 8 },
-  label: { display: "flex", alignItems: "baseline", gap: 8, cursor: "pointer" },
-});

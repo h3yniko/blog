@@ -1,18 +1,13 @@
 import * as stylex from "@stylexjs/stylex";
 import type { ReactNode } from "react";
 
-export const layoutStyles = stylex.create({
-  layout: {
-    maxWidth: 720,
-    marginInline: "auto",
-    padding: "clamp(24px, 8vh, 96px) 16px 32px",
-  },
-  contacts: { marginTop: 40 },
+const layoutStyles = stylex.create({
+  contacts: { marginTop: "var(--line)" },
 });
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    <div {...stylex.props(layoutStyles.layout)}>
+    <>
       <main>{children}</main>
       <footer>
         <nav aria-label="Contact links" {...stylex.props(layoutStyles.contacts)}>
@@ -27,6 +22,6 @@ export function Layout({ children }: { children: ReactNode }) {
           </a>
         </nav>
       </footer>
-    </div>
+    </>
   );
 }

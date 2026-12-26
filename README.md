@@ -74,11 +74,15 @@ Static routes are automatically included in the prerender build. Put their image
 
 ## Styling
 
-Styles use [StyleX](https://stylexjs.com/) and its official Vite plugin for a centered column and light spacing. The blog uses Notebook Semi-Cursive for body text and Notebook Cursive for headings. Vite bundles both WOFF2 files from `app/fonts/`. Global typography lives in `app/app.css`.
+Every HTML page inherits the lined paper, right margin and handwriting from `app/app.css`. The blog uses Notebook Semi-Cursive for body text and Notebook Cursive for headings. Vite bundles both WOFF2 files from `app/fonts/`.
 
 Keep kerning and contextual alternates enabled for the handwritten spacing and joins. Set `lang: "ru"` on Russian entries so the full title uses the system font, including Latin words and numbers.
 
-Use `stylex.props` to apply styles to native elements.
+The ruled background and text share `--line` in `app/app.css`. Inherit that line height when resizing text. Use whole multiples of `var(--line)` for vertical gaps so the next row still lands on a rule.
+
+The post and project lists place dates in the right margin on wide screens and below their titles on narrow screens. Other pages leave that margin blank.
+
+Use [StyleX](https://stylexjs.com/) and `stylex.props` for component styles.
 
 ---
 

@@ -1,6 +1,4 @@
-import * as stylex from "@stylexjs/stylex";
 import { Link } from "react-router";
-import { layoutStyles } from "app/components/layout";
 import { recipes } from "app/modules/recipes";
 
 export function meta() {
@@ -9,7 +7,7 @@ export function meta() {
 
 export default function Recipes() {
   return (
-    <main {...stylex.props(layoutStyles.layout)}>
+    <main>
       <p>
         <Link to="/" reloadDocument>
           Home
@@ -19,7 +17,7 @@ export default function Recipes() {
         <h2>Recipes</h2>
         <ul>
           {recipes.map((recipe) => (
-            <li key={recipe.slug} {...stylex.props(styles.entry)}>
+            <li key={recipe.slug}>
               <Link to={`/recipes/${recipe.slug}`} reloadDocument>
                 {recipe.name}
               </Link>
@@ -30,7 +28,3 @@ export default function Recipes() {
     </main>
   );
 }
-
-const styles = stylex.create({
-  entry: { marginBottom: 16 },
-});

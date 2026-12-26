@@ -8,3 +8,7 @@ node_modules
 
 # Published content
 public/content
+
+# Local handwriting studies and previews
+/output/handwriting/
+/output/pdf/handwriting-*.pdf

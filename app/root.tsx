@@ -90,7 +90,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main {...stylex.props(styles.error)}>
+    <main>
       <h1>{message}</h1>
       <p>{details}</p>
       {stack && (
@@ -103,6 +103,5 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 }
 
 const styles = stylex.create({
-  error: { marginInline: "auto", maxWidth: 720, padding: "24px 16px" },
-  stack: { width: "100%", overflowX: "auto", padding: 16 },
+  stack: { fontSize: "1rem", whiteSpace: "pre-wrap" },
 });

@@ -1,6 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
 import { Link } from "react-router";
-import { layoutStyles } from "app/components/layout";
 import { useState } from "react";
 import { Checklist, Check } from "app/components/checklist";
 
@@ -15,16 +14,16 @@ export default function TravelByTrain() {
   const validDays = Number.isInteger(days) && days >= 1 && days < 30;
 
   return (
-    <main {...stylex.props(layoutStyles.layout)}>
+    <main>
       <p>
         <Link to="/checklists" reloadDocument>
           Checklists
         </Link>
       </p>
       <h1>Travel by train</h1>
-      <p>
-        <label>
-          Days{" "}
+      <div>
+        <label {...stylex.props(styles.field)}>
+          <span {...stylex.props(styles.caption)}>Days</span>
           <input
             type="number"
             min="1"
@@ -36,10 +35,8 @@ export default function TravelByTrain() {
             aria-invalid={!validDays}
           />
         </label>
-      </p>
-      <p>
-        <label>
-          Bags{" "}
+        <label {...stylex.props(styles.field)}>
+          <span {...stylex.props(styles.caption)}>Bags</span>
           <select
             value={withLuggage ? "luggage" : "backpack"}
             onChange={(event) => setWithLuggage(event.target.value === "luggage")}
@@ -48,7 +45,7 @@ export default function TravelByTrain() {
             <option value="luggage">Backpack + luggage</option>
           </select>
         </label>
-      </p>
+      </div>
       {!validDays && <p id="days-error">Enter a whole number from 1 to 29 days.</p>}
 
       <section>
@@ -132,6 +129,11 @@ export default function TravelByTrain() {
     </main>
   );
 }
+
+const styles = stylex.create({
+  field: { display: "flex", flexWrap: "wrap", alignItems: "center" },
+  caption: { flexBasis: "3em" },
+});
 
 function Clothes({ days, withLuggage }: { days: number; withLuggage: boolean }) {
   const packedSets = Math.max(1, days - 1);

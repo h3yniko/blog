@@ -11,14 +11,54 @@
 }
 
 html {
+  /* One row per line of text, with the rule just below the handwriting baseline. */
+  --line: 2.75rem;
+  --rule: calc(var(--line) / 2 + 0.35rem);
+  --rule-gap: 1.25rem;
+  --ink: #1b3049;
+  --blue: #205395;
+  --paper: #fffdf6;
+  /* Leave the right margin clear for dates outside the writing column. */
+  padding-inline: 1.5rem calc(1.5rem + var(--rule-gap) + 9rem);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    transparent 0 calc(var(--rule) - 0.0625rem),
+    #c6d9e5 var(--rule),
+    transparent calc(var(--rule) + 0.0625rem) var(--line)
+  );
   font-family: "Notebook Semi-Cursive", system-ui, sans-serif;
   font-kerning: normal;
-  line-height: 1.55;
+  line-height: var(--line);
 }
 
 body {
-  margin: 0;
+  box-sizing: border-box;
+  max-width: 43.25rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-block: calc(2 * var(--line));
+  padding-inline-end: var(--rule-gap);
+  border-inline-end: 0.05rem solid #ebb7b1;
   font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+:where(h1, h2, h3, h4, h5, h6, p, ul, ol, pre, blockquote, figure) {
+  margin-block: 0;
+}
+
+:where(main, section) > :not(h2) + * {
+  margin-block-start: var(--line);
+}
+
+ul,
+ol {
+  padding-inline-start: 1.5rem;
+}
+
+li::marker {
+  font-size: 0.85em;
 }
 
 h1,
@@ -36,9 +76,40 @@ h2 {
   font-size: 1.3em;
 }
 
+@media (max-width: 38rem) {
+  html {
+    --rule-gap: 0.75rem;
+    padding-inline: 1rem min(2.5rem, 10%);
+  }
+
+  body {
+    padding-block: var(--line);
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.8125rem;
+  }
+}
+
 a {
-  text-underline-offset: 0.18em;
-  text-decoration-thickness: 1px;
+  color: var(--blue);
+  text-underline-offset: 0.0625rem;
+  text-decoration-thickness: 0.0625rem;
+  text-decoration-color: #7394bb;
+}
+
+a:visited {
+  color: #644782;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.125rem;
 }
 
 [lang="ru"] {
@@ -51,7 +122,30 @@ select,
 textarea,
 button {
   font: inherit;
+  color: inherit;
+  accent-color: var(--blue);
+  box-sizing: border-box;
   max-width: 100%;
+  margin: 0;
+}
+
+input[type="checkbox"] {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+input:not([type="checkbox"]),
+select,
+button {
+  height: calc(var(--line) - 0.5rem);
+  margin-block: 0.25rem;
+  font-size: 1.25rem;
+  line-height: normal;
+  border: 0.0625rem solid #7394bb;
+  border-radius: 0.25rem;
+  padding: 0 0.375rem;
+  background-color: var(--paper);
 }
 
 img,

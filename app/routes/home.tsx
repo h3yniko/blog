@@ -53,7 +53,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           </Link>
         </p>
       )}
-      {isHome && <h1>Hey, I'm Nik Kozlov, nice to meet you!</h1>}
+      {isHome && <h1>Hey, I'm Nik&nbsp;Kozlov, nice to meet you!</h1>}
       <section>
         {!isHome && <h2>{category === "projects" ? "Projects" : "Posts"}</h2>}
         <EntryList entries={entries} />
@@ -107,7 +107,7 @@ function EntryList({ entries }: { entries: Omit<ContentLink, "title">[] }) {
   return (
     <ul>
       {entries.map((link) => (
-        <li key={link.href} {...stylex.props(pageStyles.entry)}>
+        <li key={link.href}>
           <div {...stylex.props(pageStyles.postRow)}>
             <Link
               to={link.href}
@@ -135,22 +135,17 @@ function EntryList({ entries }: { entries: Omit<ContentLink, "title">[] }) {
 }
 
 const pageStyles = stylex.create({
-  entry: { marginBottom: 16 },
   postRow: {
-    display: "flex",
-    flexDirection: { default: "row", "@media (max-width: 38rem)": "column" },
-    justifyContent: "space-between",
-    alignItems: "baseline",
-    columnGap: 16,
-    overflowWrap: "anywhere",
+    display: "grid",
+    gridTemplateColumns: { default: "100% max-content", "@media (max-width: 38rem)": "100%" },
+    columnGap: "calc(2 * var(--rule-gap))",
     textWrap: "pretty",
   },
-  date: { flexShrink: 0, whiteSpace: "nowrap" },
+  date: { fontSize: "1.375rem", color: "#475f73" },
   pagination: {
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
-    gap: 16,
-    marginTop: 24,
+    columnGap: "1rem",
   },
 });

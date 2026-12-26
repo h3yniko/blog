@@ -1,6 +1,4 @@
-import * as stylex from "@stylexjs/stylex";
 import { Link } from "react-router";
-import { layoutStyles } from "app/components/layout";
 
 export function meta() {
   return [{ title: "Checklists - Nick K blog" }];
@@ -8,7 +6,7 @@ export function meta() {
 
 export default function Checklists() {
   return (
-    <main {...stylex.props(layoutStyles.layout)}>
+    <main>
       <p>
         <Link to="/" reloadDocument>
           Home
