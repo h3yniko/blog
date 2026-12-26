@@ -1,8 +1,7 @@
 .react-router
 build
 node_modules
-output/handwriting
-output/pdf/handwriting-*.pdf
+.agents/local
 README.md
 .git
 .DS_Store
